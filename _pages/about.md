@@ -9,4 +9,6 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: false # includes social icons at the bottom of the page
 ---
 
-{% include lexical_decision.liquid %}
+I have a PhD in applied linguistics. I'm interested in psycholinguistics, language acquisition, and anything in between.
+
+I especially like working on lower-resource languages, Arabic most of all.
