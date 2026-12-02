@@ -1,12 +1,22 @@
 ---
 layout: default
 ---
+<style>
+  .name-ar {
+    font-size: 0.55em;
+    font-weight: 400;
+    color: var(--global-text-color-light);
+    margin-left: 0.5rem;
+    white-space: nowrap;
+  }
+</style>
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
         <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
         {{ site.last_name }}
+        <span class="name-ar" lang="ar" dir="rtl">علاء الزهراني</span>
       {% else %}
         {{ site.title }}
       {% endif %}
