@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>دراسة عن العبارات العربية</title>
+<style>body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#222;text-align:center}p{font-size:1.2rem;padding:0 1rem}</style></head>
+<body><p id="m">جارٍ تحويلك إلى الدراسة…</p><noscript><p>يلزم تفعيل JavaScript للمتابعة.</p></noscript>
+<script>
+const C = {"urls": ["https://docs.google.com/forms/d/e/1FAIpQLSfcHhe0Zi7QnyIECXls5jCcKNUs9UDwJIn7gy3QQvxzaWjZrw/viewform", "https://docs.google.com/forms/d/e/1FAIpQLScVmg_lvlfdsq5oVHKfhd2xsMPSdXWSYTSkP37FyqzB9MwLWQ/viewform", "https://docs.google.com/forms/d/e/1FAIpQLSdSEM-b4PsLm5UgF38giAVexhYrvu0LEU0rfj8wOUmazX8aSQ/viewform", "https://docs.google.com/forms/d/e/1FAIpQLScDJ0NSp65pfK7IBh9QsqYbHoyeKtZ-YPAoRRTNmvab_EJFeg/viewform"], "counts_url": "https://script.google.com/macros/s/AKfycbylUGUg2pmcxaGVPd-6mU6EPykc0Wr_o4CoUYg2PBehg8MkxzkQK1nv4enNEfIFy45G/exec", "quota": 40, "timeout_ms": 4000, "key": "norming_list_v1"};
+const go = i => location.replace(C.urls[i]);
+const rnd = n => Math.floor(Math.random() * n);
+(async () => {
+  const q = new URLSearchParams(location.search), o = parseInt(q.get('list'), 10);
+  if (o >= 1 && o <= 4) return go(o - 1);
+  try { const s = JSON.parse(localStorage.getItem(C.key)); if (s && s.list >= 0 && s.list < 4) return go(s.list); } catch (e) {}
+  let list = null;
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), C.timeout_ms);
+    const j = await (await fetch(C.counts_url, { signal: ctl.signal })).json(); clearTimeout(t);
+    const n = j.counts.map(x => (typeof x === 'number' ? x : null));
+    const ok = n.map((x, i) => i).filter(i => n[i] !== null && n[i] < C.quota);
+    if (!ok.length && n.every(x => x !== null)) { document.getElementById('m').textContent = 'اكتملت المشاركات المطلوبة في هذه الدراسة. شكراً لاهتمامك.'; return; }
+    if (ok.length) { const m = Math.min(...ok.map(i => n[i])); const tie = ok.filter(i => n[i] === m); list = tie[rnd(tie.length)]; }
+  } catch (e) {}
+  if (list === null) list = rnd(4);
+  try { localStorage.setItem(C.key, JSON.stringify({ list: list, at: Date.now() })); } catch (e) {}
+  go(list);
+})();
+</script></body></html>
