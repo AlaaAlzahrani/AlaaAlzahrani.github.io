@@ -4,23 +4,24 @@
 <style>body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#222;text-align:center}p{font-size:1.2rem;padding:0 1rem}</style></head>
 <body><p id="m">جارٍ تحويلك إلى الدراسة…</p><noscript><p>يلزم تفعيل JavaScript للمتابعة.</p></noscript>
 <script>
-const C = {"urls": ["https://docs.google.com/forms/d/e/1FAIpQLScxJrHXefkw0pPVNar0oZ82yG8TuWyk8YW10qLn6JOVIbZS5Q/viewform", "https://docs.google.com/forms/d/e/1FAIpQLSfrBKhnfb2NyMbdKPRE8fINdd8PPRvYR8F4nRmVsLs2qUvr_w/viewform", "https://docs.google.com/forms/d/e/1FAIpQLSectIHl6PDUBVrl7mL-IgWC2W4xIsa7qhOjFXDEedtwgTc30g/viewform", "https://docs.google.com/forms/d/e/1FAIpQLScuZZZ-kP40GvejaaL1ToY_6xKIP1HbXBbFMDZOOcvPpdwh3A/viewform"], "counts_url": "https://script.google.com/macros/s/AKfycbylUGUg2pmcxaGVPd-6mU6EPykc0Wr_o4CoUYg2PBehg8MkxzkQK1nv4enNEfIFy45G/exec", "quota": 40, "timeout_ms": 10000, "key": "norming_list_v1"};
+const C = {"urls": ["https://docs.google.com/forms/d/e/1FAIpQLScxJrHXefkw0pPVNar0oZ82yG8TuWyk8YW10qLn6JOVIbZS5Q/viewform", "https://docs.google.com/forms/d/e/1FAIpQLSfrBKhnfb2NyMbdKPRE8fINdd8PPRvYR8F4nRmVsLs2qUvr_w/viewform", "https://docs.google.com/forms/d/e/1FAIpQLSectIHl6PDUBVrl7mL-IgWC2W4xIsa7qhOjFXDEedtwgTc30g/viewform", "https://docs.google.com/forms/d/e/1FAIpQLScuZZZ-kP40GvejaaL1ToY_6xKIP1HbXBbFMDZOOcvPpdwh3A/viewform"], "counts_url": "https://script.google.com/macros/s/AKfycbylUGUg2pmcxaGVPd-6mU6EPykc0Wr_o4CoUYg2PBehg8MkxzkQK1nv4enNEfIFy45G/exec", "quota": 40, "closed": [2, 3], "timeout_ms": 10000, "key": "norming_list_v1"};
 const go = i => location.replace(C.urls[i]);
 const rnd = n => Math.floor(Math.random() * n);
+const open = [0, 1, 2, 3].filter(i => !C.closed.includes(i));
 (async () => {
   const q = new URLSearchParams(location.search), o = parseInt(q.get('list'), 10);
   if (o >= 1 && o <= 4) return go(o - 1);
-  try { const s = JSON.parse(localStorage.getItem(C.key)); if (s && s.list >= 0 && s.list < 4) return go(s.list); } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(C.key)); if (s && s.list >= 0 && s.list < 4 && !C.closed.includes(s.list)) return go(s.list); } catch (e) {}
   let list = null;
   try {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), C.timeout_ms);
     const j = await (await fetch(C.counts_url, { signal: ctl.signal })).json(); clearTimeout(t);
     const n = j.counts.map(x => (typeof x === 'number' ? x : null));
-    const ok = n.map((x, i) => i).filter(i => n[i] !== null && n[i] < C.quota);
-    if (!ok.length && n.every(x => x !== null)) { document.getElementById('m').textContent = 'اكتملت المشاركات المطلوبة في هذه الدراسة. شكراً لاهتمامك.'; return; }
+    const ok = open.filter(i => n[i] !== null && n[i] < C.quota);
+    if (!ok.length && open.every(i => n[i] !== null)) { document.getElementById('m').textContent = 'اكتملت المشاركات المطلوبة في هذه الدراسة. شكراً لاهتمامك.'; return; }
     if (ok.length) { const m = Math.min(...ok.map(i => n[i])); const tie = ok.filter(i => n[i] === m); list = tie[rnd(tie.length)]; }
   } catch (e) {}
-  if (list === null) list = rnd(4);
+  if (list === null) list = open[rnd(open.length)];
   try { localStorage.setItem(C.key, JSON.stringify({ list: list, at: Date.now() })); } catch (e) {}
   go(list);
 })();
